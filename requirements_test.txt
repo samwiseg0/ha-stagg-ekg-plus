@@ -8,5 +8,5 @@
 # mypy and ruff are pinned so new checks land via a reviewed Dependabot bump.
 pytest-homeassistant[bluetooth]==2026.12.4
 pytest-cov
-mypy==2.4.1
+mypy==2.5.0
 ruff==0.17.7
