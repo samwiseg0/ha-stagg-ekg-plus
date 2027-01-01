@@ -78,7 +78,7 @@ class StaggClimate(StaggEntity, ClimateEntity):
 
     @property
     @override
-    def temperature_unit(self) -> str:
+    def native_temperature_unit(self) -> str:
         return (
             UnitOfTemperature.FAHRENHEIT
             if self._is_fahrenheit
@@ -97,7 +97,7 @@ class StaggClimate(StaggEntity, ClimateEntity):
 
     @property
     @override
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         data = self.coordinator.data
         if data is None or not data.power:
             # The kettle only reports a real reading while powered on.
@@ -106,7 +106,7 @@ class StaggClimate(StaggEntity, ClimateEntity):
 
     @property
     @override
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         data = self.coordinator.data
         return data.target_temp if data else None
 

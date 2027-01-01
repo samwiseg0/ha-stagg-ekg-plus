@@ -32,7 +32,7 @@ from bleak.exc import BleakError
 from homeassistant.const import CONF_ADDRESS
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.stagg_ekg_plus.api import KettleState
 from custom_components.stagg_ekg_plus.const import (
@@ -68,7 +68,9 @@ def _coordinator(
         options={CONF_CONNECTION_MODE: mode, CONF_POLL_INTERVAL: poll},
     )
     entry.add_to_hass(hass)
-    return StaggCoordinator(hass, entry, ADDRESS)
+    # A whole number, so adding and subtracting a timeout gives no rounding error.
+    with patch(f"{_BT}.MONOTONIC_TIME", return_value=1000.0):
+        return StaggCoordinator(hass, entry, ADDRESS)
 
 
 def test_wants_connection_persistent(hass: HomeAssistant) -> None:

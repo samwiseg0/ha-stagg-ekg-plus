@@ -1,30 +1,12 @@
 # Test dependencies for the Fellow Stagg EKG+ integration.
 #
-# The pure protocol codec tests (tests/test_api.py) only need pytest + bleak.
-# The Home Assistant-dependent tests (tests/test_config_flow.py) pull in
-# Home Assistant via pytest-homeassistant-custom-component, plus the third-party
-# requirements of the `bluetooth` and `usb` components that our integration
-# transitively loads (these are not installed automatically by the test
-# harness). If a future Home Assistant version changes those component
-# dependencies, this list may need updating.
+# Each pytest-homeassistant release pins the Home Assistant release of the same
+# number and the habluetooth that Home Assistant ships. The bluetooth extra adds
+# the libraries the `bluetooth` component loads. Dependabot opens a PR for each
+# new release, and that PR runs the tests against it.
 #
-# The toolchain that defines the build signal is pinned so an upstream release
-# cannot turn CI red with no code change: pytest-homeassistant-custom-component
-# transitively pins Home Assistant core + the bluetooth stack; mypy and ruff are
-# pinned so new checks/rules land via a reviewed Dependabot bump, not a surprise.
-pytest-homeassistant-custom-component==0.13.375
+# mypy and ruff are pinned so new checks land via a reviewed Dependabot bump.
+pytest-homeassistant[bluetooth]==2026.12.4
 pytest-cov
 mypy==2.4.1
 ruff==0.17.7
-bleak
-bleak-retry-connector
-habluetooth
-bluetooth-adapters
-bluetooth-auto-recovery
-bluetooth-data-tools
-aiousbwatcher
-usb-devices
-serialx
-pyserial
-pyudev
-aioesphomeapi

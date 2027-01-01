@@ -29,7 +29,7 @@ from homeassistant.const import (
 )
 from homeassistant.core import HomeAssistant
 from homeassistant.util.unit_system import US_CUSTOMARY_SYSTEM
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.stagg_ekg_plus.api import KettleState
 from custom_components.stagg_ekg_plus.binary_sensor import (
@@ -113,9 +113,9 @@ def test_climate_modes_and_temps(hass: HomeAssistant) -> None:
     climate = StaggClimate(coord)
     assert climate.hvac_mode is HVACMode.HEAT
     assert climate.hvac_action is HVACAction.HEATING
-    assert climate.target_temperature == 208
-    assert climate.current_temperature == 180
-    assert climate.temperature_unit == UnitOfTemperature.FAHRENHEIT
+    assert climate.native_target_temperature == 208
+    assert climate.native_current_temperature == 180
+    assert climate.native_temperature_unit == UnitOfTemperature.FAHRENHEIT
     assert climate.max_temp == 212
 
 
@@ -128,13 +128,13 @@ def test_climate_off_hides_current_temp(hass: HomeAssistant) -> None:
     assert climate.hvac_mode is HVACMode.OFF
     assert climate.hvac_action is HVACAction.OFF
     # Current temp is only meaningful while powered on.
-    assert climate.current_temperature is None
+    assert climate.native_current_temperature is None
 
 
 def test_climate_celsius_limits(hass: HomeAssistant) -> None:
     coord = _coordinator(hass, KettleState(power=False, fahrenheit=False))
     climate = StaggClimate(coord)
-    assert climate.temperature_unit == UnitOfTemperature.CELSIUS
+    assert climate.native_temperature_unit == UnitOfTemperature.CELSIUS
     assert climate.min_temp == 40
     assert climate.max_temp == 100
 
@@ -187,7 +187,7 @@ def test_climate_unknown_power_and_unit(hass: HomeAssistant) -> None:
     assert climate.hvac_mode is None
     assert climate.hvac_action is None
     # Unknown unit defaults to Celsius until the first state arrives.
-    assert climate.temperature_unit == UnitOfTemperature.CELSIUS
+    assert climate.native_temperature_unit == UnitOfTemperature.CELSIUS
 
 
 def test_rssi_sensor_value(hass: HomeAssistant) -> None:
@@ -246,7 +246,7 @@ def test_climate_unknown_unit_follows_system_fahrenheit(hass: HomeAssistant) -> 
     hass.config.units = US_CUSTOMARY_SYSTEM
     coord = _coordinator(hass, KettleState(power=None, fahrenheit=None))
     climate = StaggClimate(coord)
-    assert climate.temperature_unit == UnitOfTemperature.FAHRENHEIT
+    assert climate.native_temperature_unit == UnitOfTemperature.FAHRENHEIT
     assert climate.min_temp == 104
     assert climate.max_temp == 212
 
