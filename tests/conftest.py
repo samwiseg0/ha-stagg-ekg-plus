@@ -24,12 +24,6 @@ import pytest
 
 
 @pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(enable_custom_integrations):
-    """Enable loading custom_components in all tests."""
-    yield
-
-
-@pytest.fixture(autouse=True)
 def _bypass_bluetooth_system_history():
     """Avoid the bluetooth manager's real D-Bus system-history load.
 

@@ -10,7 +10,7 @@ Bluetooth LE using Home Assistant's built-in Bluetooth stack (local adapter or
 ESPHome Bluetooth proxy). There is **no separate server/bridge/add-on** - this
 replaces the older Homebridge plugin + Pi BLE server approach.
 
-Domain: `stagg_ekg_plus`. Target: Home Assistant 2026.x (Python 3.13+).
+Domain: `stagg_ekg_plus`. Target: Home Assistant 2026.11+ (Python 3.14+).
 
 ## Repository layout
 
@@ -74,7 +74,7 @@ python3 -m venv .venv && .venv/bin/pip install bleak pytest
 .venv/bin/python -m pytest tests/test_api.py -q
 
 # full suite incl. HA config/options flow tests (heavier; pulls in HA + the
-# bluetooth/usb component deps via pytest-homeassistant-custom-component)
+# bluetooth component deps via pytest-homeassistant)
 .venv/bin/pip install -r requirements_test.txt
 .venv/bin/python -m pytest tests/ -q
 
@@ -86,7 +86,7 @@ python3 -m venv .venv && .venv/bin/pip install bleak pytest
 ```
 
 `tests/test_config_flow.py` covers the config + options flows via
-pytest-homeassistant-custom-component; `tests/conftest.py` stubs the bluetooth
+pytest-homeassistant; `tests/conftest.py` stubs the bluetooth
 manager's D-Bus system-history load so the `bluetooth` dependency sets up in CI/
 on macOS. CI runs everything via `.github/workflows/validate.yml` (the `tests`
 job installs `requirements_test.txt`).

@@ -3,14 +3,12 @@ name: Validate
 on:
   push:
   pull_request:
-  schedule:
-    - cron: "0 0 * * *"
   workflow_dispatch:
 
 permissions: {}
 
-# Tracks the lowest Python that the pinned pytest-homeassistant-custom-component
-# in requirements_test.txt will install on: it follows Home Assistant core's
+# Tracks the lowest Python that the pinned pytest-homeassistant in
+# requirements_test.txt will install on: it follows Home Assistant core's
 # requires-python, so a bump that raises that floor has to raise this in step or
 # every Python job fails at pip install. One place, so the three jobs cannot drift.
 env:
